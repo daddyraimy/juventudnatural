@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juventud Natural | Jugos Naturales</title>
+    <meta name="description" content="Deliciosos jugos naturales, refrescantes y 100% artesanales.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=20260425-1">
+</head>
+
+<body>
+    <div class="toast-container" id="toast-container"></div>
+    <nav class="navbar">
+        <a href="#inicio" class="logo">
+            <img src="assets/logo.png" alt="Logo Juventud Natural" class="brand-logo-img">
+            Juventud Natural
+        </a>
+        <button class="menu-toggle" id="menu-toggle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="nav-links" id="nav-links">
+            <a href="#productos">Sabores</a>
+            <a href="#nuestra-historia">Quiénes Somos</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <div class="nav-controls" style="display: flex; gap: 1rem; align-items: center;">
+            <div class="theme-toggle" id="theme-toggle" style="cursor: pointer; padding: 0.5rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--gray-bg); transition: var(--transition);">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-sun" style="display:none;"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon-moon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <button class="btn-auth" id="btn-auth">Iniciar Sesión</button>
+            <button class="btn-auth" id="btn-profile" style="display: none; background: var(--gray-bg); border-color: var(--border); color: var(--black);">Mi Perfil</button>
+            <div class="cart-trigger" id="cart-btn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="icon">
+                    <circle cx="9" cy="20" r="1" />
+                    <circle cx="18" cy="20" r="1" />
+                    <path d="M2 3h2l2.2 11.2a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.5L22 7H7" />
+                </svg>
+                <span class="cart-badge" id="cart-badge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="hero-bg"></div>
+        <div class="hero-content reveal">
+            <h1>Sabor vibrante,<br><span style="color: var(--primary);">100% natural.</span></h1>
+            <p>Descubre nuestra línea de jugos frescos para acompañar tu día con energía.</p>
+            <a href="#productos" class="btn btn-primary">Ver Sabores</a>
+        </div>
+    </header>
+
+    <main class="products-section" id="productos">
+        <h2 class="reveal">Nuestros Sabores</h2>
+        
+        <!-- Contenedor de Filtros -->
+        <div class="filter-container reveal" style="margin-bottom: 3rem; display: flex; flex-direction: column; gap: 1.5rem; align-items: center;">
+            <div class="search-box" style="position: relative; width: 100%; max-width: 500px;">
+                <input type="text" id="product-search" placeholder="Buscar jugo" style="width: 100%; padding: 1rem 1.5rem 1rem 3rem; border-radius: 50px; border: 2px solid var(--border); background: var(--white); font-family: inherit; font-size: 1rem; outline: none; transition: var(--transition);">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 1.2rem; top: 50%; transform: translateY(-50%);"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </div>
+            
+            <div class="category-filters" style="display: flex; gap: 0.8rem; flex-wrap: wrap; justify-content: center;">
+                <button class="filter-btn active" data-category="all">Todos</button>
+                <button class="filter-btn" data-category="cereza">Cereza</button>
+                <button class="filter-btn" data-category="avena-limon">Avena con Limón</button>
+                <button class="filter-btn" data-category="pina">Piña</button>
+                <button class="filter-btn" data-category="zanahoria">Zanahoria</button>
+            </div>
+        </div>
+        <div class="product-grid">
+            <div class="product-card reveal" data-category="cereza">
+                <div class="img-container">
+                    <img src="assets/cereza-real.png" alt="Cereza" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3>Cereza</h3>
+                    <p class="price">RD$50.00</p>
+                    <button class="btn btn-add" data-id="1" data-name="Cereza" data-price="50">Agregar al Carrito</button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="avena-limon">
+                <div class="img-container">
+                    <img src="assets/green_juice_product.png" alt="Avena con Limón" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3>Avena con Limón</h3>
+                    <p class="price">RD$50.00</p>
+                    <button class="btn btn-add" data-id="2" data-name="Avena con Limón" data-price="50">Agregar al Carrito</button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="pina">
+                <div class="img-container">
+                    <img src="assets/pineapple_juice_product.png" alt="Piña" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3>Piña</h3>
+                    <p class="price">RD$50.00</p>
+                    <button class="btn btn-add" data-id="3" data-name="Piña" data-price="50">Agregar al Carrito</button>
+                </div>
+            </div>
+            <div class="product-card reveal" data-category="zanahoria">
+                <div class="img-container">
+                    <img src="assets/orange_juice_product.png" alt="Zanahoria" class="product-img">
+                </div>
+                <div class="product-info">
+                    <h3>Zanahoria</h3>
+                    <p class="price">RD$50.00</p>
+                    <button class="btn btn-add" data-id="4" data-name="Zanahoria" data-price="50">Agregar al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section class="story-section reveal" id="nuestra-historia">
+        <div class="story-content">
+            <h2>Quiénes Somos</h2>
+            <p>Juventud Natural nació con un propósito claro: llevar el sabor auténtico y los beneficios de la naturaleza directamente a tu día a día. Creemos firmemente que lo natural es el mejor combustible, por eso seleccionamos cada ingrediente con cuidado, apoyando a productores locales y asegurando que cada gota esté llena de frescura y vitalidad.</p>
+        </div>
+    </section>
+
+    <footer class="footer" id="contacto">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <img src="assets/logo.png" alt="Logo Juventud Natural" class="brand-logo-img">
+                Juventud Natural
+            </div>
+            <p>Refrescando tu vida con lo mejor de la naturaleza.</p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/juventudnatural0?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">Instagram</a>
+                <a href="#">WhatsApp</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Juventud Natural. Todos los derechos reservados. | <a href="admin.html" id="admin-link" style="color: inherit; text-decoration: none; opacity: 0.5; display: none;">Panel de Administrador</a></p>
+        </div>
+    </footer>
+
+    <!-- Overlay de Carrito -->
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <aside class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button class="close-cart" id="close-cart">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items del carrito -->
+        </div>
+        <div class="cart-footer">
+            <div class="total">
+                <span>Total:</span>
+                <span id="cart-total">RD$0.00</span>
+            </div>
+            <button class="btn btn-primary btn-checkout">Finalizar Compra</button>
+        </div>
+    </aside>
+
+    <!-- Modal de Auth -->
+    <!-- Modal de Perfil e Historial Estético -->
+    <div class="auth-overlay" id="profile-overlay">
+        <div class="auth-modal profile-modal" style="max-width: 900px; padding: 0; overflow: hidden; display: flex; flex-direction: row; border-radius: 24px;">
+            <!-- Lado Izquierdo: Usuario -->
+            <aside class="profile-sidebar" style="width: 300px; background: #111; color: white; padding: 3rem 2rem; display: flex; flex-direction: column; align-items: center; text-align: center; position: relative;">
+                <div class="profile-avatar-container" style="position: relative; margin-bottom: 1.5rem;">
+                    <div class="profile-avatar" id="avatar-display" style="width: 100px; height: 100px; background: var(--primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; border: 4px solid rgba(255,255,255,0.1); box-shadow: 0 10px 20px rgba(255,115,0,0.2); overflow: hidden;">
+                        <span id="user-initial">U</span>
+                        <img id="user-photo" src="" alt="" style="display: none; width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <label for="avatar-input" style="position: absolute; bottom: 0; right: 0; background: white; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 2px solid #111;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                    </label>
+                    <input type="file" id="avatar-input" style="display: none;" accept="image/*">
+                </div>
+                <h2 id="user-name" style="font-size: 1.4rem; margin-bottom: 0.5rem; font-weight: 800;">Nombre Usuario</h2>
+                <p id="user-email" style="font-size: 0.9rem; color: #888; margin-bottom: 2rem;">correo@ejemplo.com</p>
+                
+                <div class="profile-stats" style="width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                        <span style="display: block; font-size: 0.6rem; text-transform: uppercase; color: #888; letter-spacing: 1px; margin-bottom: 0.3rem;">Rango</span>
+                        <strong style="color: var(--primary); font-size: 0.9rem;">Socio Oro</strong>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);">
+                        <span style="display: block; font-size: 0.6rem; text-transform: uppercase; color: #888; letter-spacing: 1px; margin-bottom: 0.3rem;">Beneficio</span>
+                        <strong style="color: white; font-size: 0.9rem;">-10%</strong>
+                    </div>
+                </div>
+
+                <div style="margin-top: auto; padding-top: 2rem; width: 100%;">
+                    <p style="font-size: 0.75rem; color: #555;">Juventud Natural Member since 2024</p>
+                </div>
+            </aside>
+
+            <!-- Lado Derecho: Contenido -->
+            <main class="profile-main" style="flex: 1; padding: 3rem; background: var(--white); position: relative;">
+                <button class="close-auth" id="close-profile" style="position: absolute; top: 1.5rem; right: 1.5rem; background: none; border: none; cursor: pointer; color: #888;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                </button>
+                
+                <h3 style="font-size: 1.6rem; font-weight: 800; margin-bottom: 0.5rem; color: var(--black);">Mis Pedidos</h3>
+                <p style="color: #888; font-size: 0.95rem; margin-bottom: 2rem;">Gestiona y revisa tus compras recientes.</p>
+
+                <div id="orders-list" style="max-height: 420px; overflow-y: auto; display: flex; flex-direction: column; gap: 1.2rem; padding-right: 0.5rem;">
+                    <!-- Pedidos cargados por JS -->
+                    <p style="color: #888;">Cargando tu historial...</p>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal Detalle de Pedido (Factura) -->
+    <div class="auth-overlay" id="order-detail-overlay">
+        <div class="auth-modal" style="max-width: 500px; padding: 2.5rem;">
+            <button class="close-auth" id="close-order-detail">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <div style="text-align: center; margin-bottom: 2rem;">
+                <div style="background: var(--primary); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; color: white;">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+                </div>
+                <h2 style="color: var(--black); font-size: 1.8rem; font-weight: 800; margin-bottom: 0.2rem;">Detalle del Pedido</h2>
+                <p id="detail-order-id" style="color: #888; font-weight: 600;">#0000</p>
+            </div>
+            
+            <div id="order-items-list" style="margin-bottom: 2rem; border-top: 1px dashed var(--border); padding-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                <!-- Items de la factura -->
+            </div>
+
+            <div style="border-top: 2px solid var(--black); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 1.3rem; color: var(--black);">
+                <span>Total</span>
+                <span id="detail-order-total" style="color: var(--primary);">RD$0.00</span>
+            </div>
+            
+            <button class="btn btn-primary" style="width: 100%; margin-top: 2rem;" onclick="document.getElementById('order-detail-overlay').classList.remove('active')">Cerrar</button>
+        </div>
+    </div>
+
+    <div class="auth-overlay" id="auth-overlay">
+        <div class="auth-modal" id="auth-modal">
+            <button class="close-auth" id="close-auth">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            
+            <div class="auth-view active" id="view-login">
+                <h2>Iniciar Sesión</h2>
+                <p>Bienvenido de nuevo a Juventud Natural</p>
+                <form id="form-login">
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="login-email" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    <p style="text-align: right; margin-top: -0.5rem; margin-bottom: 1rem;">
+                        <a href="#" id="go-to-forgot" style="color: var(--primary); font-size: 0.85rem; text-decoration: none; font-weight: 600;">¿Olvidaste tu contraseña?</a>
+                    </p>
+                    <button type="submit" class="btn btn-primary auth-submit">Entrar</button>
+                </form>
+                <p class="auth-switch">¿No tienes cuenta? <a href="#" id="go-to-register">Regístrate aquí</a></p>
+            </div>
+
+            <div class="auth-view" id="view-register">
+                <h2>Crear Cuenta</h2>
+                <p>Únete y disfruta de beneficios exclusivos</p>
+                <form id="form-register">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="reg-name" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="reg-email" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" id="reg-password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-submit">Registrarse</button>
+                </form>
+                <p class="auth-switch">¿Ya tienes cuenta? <a href="#" id="go-to-login-2">Inicia sesión</a></p>
+            </div>
+
+            <div class="auth-view" id="view-forgot">
+                <h2>Recuperar Cuenta</h2>
+                <p id="forgot-text">Introduce tu correo para verificar tu cuenta.</p>
+                <form id="form-forgot">
+                    <div class="form-group" id="forgot-email-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" id="forgot-email" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <!-- Paso 2: Nueva Contraseña (oculto inicialmente) -->
+                    <div class="form-group" id="forgot-pass-group" style="display: none;">
+                        <label>Nueva Contraseña</label>
+                        <input type="password" id="forgot-new-password" placeholder="Mínimo 6 caracteres">
+                    </div>
+                    <button type="submit" class="btn btn-primary auth-submit" id="btn-forgot-submit">Verificar Correo</button>
+                </form>
+                <p class="auth-switch"><a href="#" id="back-to-login">Volver al inicio de sesión</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Checkout -->
+    <div class="auth-overlay" id="checkout-overlay">
+        <div class="auth-modal" id="checkout-modal" style="max-width: 500px;">
+            <button class="close-auth" id="close-checkout">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            
+            <div class="auth-view active">
+                <h2 style="color: var(--black);">Finalizar Compra</h2>
+                <p>Estás a un paso de disfrutar lo mejor de la naturaleza.</p>
+                <form id="form-checkout">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--black);">1. Dirección de Envío</h3>
+                    <div class="form-group">
+                        <input type="text" id="chk-address" placeholder="Calle, Número, Sector" required>
+                    </div>
+
+                    <h3 style="font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 1rem; color: var(--black);">2. Datos de Pago</h3>
+                    <div class="form-group">
+                        <input type="text" id="chk-card" placeholder="Número de Tarjeta (16 dígitos)" maxlength="16" required>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <div class="form-group" style="flex: 1;">
+                            <input type="text" id="chk-exp" placeholder="MM/AA" maxlength="5" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <input type="password" id="chk-cvv" placeholder="CVV" maxlength="3" required>
+                        </div>
+                    </div>
+
+                    <h3 style="font-size: 1.1rem; margin-top: 1.5rem; margin-bottom: 1rem; color: var(--black);">3. Cupón de Descuento</h3>
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
+                        <input type="text" id="chk-coupon" placeholder="Código de cupón" style="flex: 1; padding: 0.8rem; border-radius: 12px; border: 1px solid var(--border); background: var(--gray-bg); outline: none;">
+                        <button type="button" id="btn-apply-coupon" class="btn btn-primary" style="padding: 0.8rem 1.2rem; font-size: 0.9rem; border-radius: 12px;">Aplicar</button>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; margin-top: 1.5rem; font-weight: 800; font-size: 1.2rem;">
+                        <span>Total a Pagar:</span>
+                        <span id="checkout-total-display" style="color: var(--primary);">RD$0.00</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary auth-submit" id="btn-process-payment">Pagar Ahora</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Quick View -->
+    <div class="auth-overlay" id="quick-view-overlay">
+        <div class="auth-modal quick-view-modal" id="quick-view-modal" style="max-width: 600px; display:flex; gap: 2rem; padding: 2rem;">
+            <button class="close-auth" id="close-quick-view">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+            <div class="qv-image">
+                <img id="qv-img" src="" alt="Producto" style="width: 100%; max-width: 200px; height: auto; border-radius: 12px;">
+            </div>
+            <div class="qv-details" style="flex:1;">
+                <h2 id="qv-title" style="color:var(--black); margin-bottom: 0.5rem; font-size: 1.8rem; font-weight: 800;">Producto</h2>
+                <p id="qv-price" style="color:var(--primary); font-weight:800; font-size:1.5rem; margin-bottom: 1.5rem;">RD$50.00</p>
+                <div class="nutritional-tags" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom: 1.5rem;">
+                    <span class="tag" style="background:#E8F5E9; color:#2E7D32; padding:0.3rem 0.6rem; border-radius:50px; font-size:0.8rem; font-weight:700;">100% Natural</span>
+                    <span class="tag" style="background:#FFF3E0; color:#EF6C00; padding:0.3rem 0.6rem; border-radius:50px; font-size:0.8rem; font-weight:700;">Sin Azúcar Añadida</span>
+                    <span class="tag" id="qv-cal" style="background:#E3F2FD; color:#1565C0; padding:0.3rem 0.6rem; border-radius:50px; font-size:0.8rem; font-weight:700;">120 Cal</span>
+                </div>
+                <p id="qv-desc" style="color:#666; line-height:1.6; font-size:0.95rem;">Un refrescante y poderoso jugo. Preparado diariamente con frutas frescas seleccionadas para darte la energía perfecta en tu día a día.</p>
+                
+                <hr style="margin: 1.5rem 0; border: 0; border-top: 1px solid var(--border);">
+                
+                <div class="reviews-section">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 1rem; color: var(--black);">Reseñas de Clientes</h3>
+                    <div id="qv-reviews-list" style="max-height: 150px; overflow-y: auto; margin-bottom: 1rem;">
+                        <p style="color:#888; font-size: 0.9rem;">Cargando reseñas...</p>
+                    </div>
+                    
+                    <form id="form-review" style="display: none; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <label style="font-size: 0.85rem; font-weight: 600;">Tu Calificación:</label>
+                            <select id="review-rating" style="padding: 0.2rem; border-radius: 4px; border: 1px solid var(--border);">
+                                <option value="5">5 ★ (Excelente)</option>
+                                <option value="4">4 ★ (Muy bueno)</option>
+                                <option value="3">3 ★ (Bueno)</option>
+                                <option value="2">2 ★ (Regular)</option>
+                                <option value="1">1 ★ (Malo)</option>
+                            </select>
+                        </div>
+                        <textarea id="review-comment" placeholder="Escribe tu opinión..." style="width: 100%; padding: 0.5rem; border-radius: 8px; border: 1px solid var(--border); font-size: 0.9rem; resize: none;" rows="2" required></textarea>
+                        <button type="submit" class="btn btn-primary" style="padding: 0.5rem; font-size: 0.85rem; border-radius: 8px;">Publicar Reseña</button>
+                    </form>
+                    <p id="review-login-msg" style="font-size: 0.85rem; color: #666; display: none;">Debes <a href="#" style="color: var(--primary); font-weight: 700; text-decoration: none;">iniciar sesión</a> para dejar una reseña.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js?v=20260425-1"></script>
+</body>
+
+</html>

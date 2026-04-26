@@ -1,0 +1,21 @@
+{
+  "name": "Juventud Natural",
+  "short_name": "JuvNat",
+  "description": "Tu tienda de jugos naturales favoritos.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#F0F2F5",
+  "theme_color": "#FF7300",
+  "icons": [
+    {
+      "src": "assets/orange_juice_product.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/orange_juice_product.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
